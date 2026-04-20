@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Design & Research</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F4F1EA;
+    --bg2: #EAE6DC;
+    --ink: #1A1814;
+    --ink2: #5A5650;
+    --ink3: #9A958E;
+    --accent: #C84B2F;
+    --accent2: #E8A87C;
+    --purple: #534AB7;
+    --teal: #0F6E56;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: var(--bg);
+    border-bottom: 1px solid rgba(26,24,20,0.08);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink2);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute;
+    top: 50%; right: -2rem;
+    transform: translateY(-50%);
+    font-family: var(--serif);
+    font-size: clamp(8rem, 18vw, 18rem);
+    color: rgba(26,24,20,0.04);
+    user-select: none;
+    pointer-events: none;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .hero-content { max-width: 700px; position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 32px; height: 1px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--ink2);
+    line-height: 1.75;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--ink);
+    color: var(--bg);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 1rem 2rem;
+    border-radius: 2px;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .hero-cta:hover { background: var(--accent); transform: translateY(-1px); }
+  .hero-cta svg { transition: transform 0.2s; }
+  .hero-cta:hover svg { transform: translateX(4px); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem; left: 3rem;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink3);
+  }
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: var(--ink3);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleX(1); }
+    50% { opacity: 1; transform: scaleX(1.3); transform-origin: left; }
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 6rem 3rem; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .section-num {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    line-height: 1.1;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg); }
+
+  .projects-list { display: flex; flex-direction: column; gap: 0; }
+
+  .project-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid rgba(26,24,20,0.1);
+    padding: 3rem 0;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.25s;
+    position: relative;
+    cursor: pointer;
+  }
+  .project-item:last-child { border-bottom: 1px solid rgba(26,24,20,0.1); }
+  .project-item::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(26,24,20,0.02);
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+  }
+  .project-item:hover::after { opacity: 1; }
+
+  .project-left { padding-right: 3rem; }
+  .project-index {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--ink3);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .project-title {
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    transition: color 0.2s;
+  }
+  .project-item:hover .project-title { color: var(--accent); }
+
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.5rem; }
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 2px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .tag-ux { background: #EEEDFE; color: #3C3489; }
+  .tag-research { background: #FAECE7; color: #712B13; }
+  .tag-systems { background: #E1F5EE; color: #085041; }
+  .tag-ai { background: #EAF3DE; color: #27500A; }
+
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--ink2);
+    line-height: 1.7;
+    max-width: 400px;
+  }
+
+  .project-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2rem;
+  }
+  .project-visual {
+    width: 200px; height: 150px;
+    border-radius: 4px;
+    overflow: hidden;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .project-visual svg { width: 100%; height: 100%; }
+
+  .project-link-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ink2);
+    padding: 0.6rem 1.2rem;
+    border: 1px solid rgba(26,24,20,0.15);
+    border-radius: 2px;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: all 0.2s;
+    background: var(--bg);
+  }
+  .project-link-btn:hover {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  #about .section-num { color: var(--accent2); }
+  #about .section-title { color: var(--bg); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-text p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: rgba(244,241,234,0.75);
+    margin-bottom: 1.5rem;
+  }
+  .about-text p:first-child { color: rgba(244,241,234,0.9); font-size: 1.15rem; }
+
+  .skills-title {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 1rem;
+  }
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill {
+    font-size: 0.82rem;
+    padding: 6px 14px;
+    border: 1px solid rgba(244,241,234,0.2);
+    border-radius: 2px;
+    color: rgba(244,241,234,0.7);
+    transition: all 0.2s;
+  }
+  .skill:hover {
+    border-color: rgba(244,241,234,0.5);
+    color: var(--bg);
+  }
+
+  .about-quote {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1.3;
+    color: var(--bg);
+    font-style: italic;
+    padding-left: 2rem;
+    border-left: 3px solid var(--accent);
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--bg2); }
+  .contact-inner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .contact-cta-text {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.15;
+    max-width: 550px;
+  }
+  .contact-cta-text em { font-style: italic; color: var(--accent); }
+
+  .contact-links { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink2);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--accent); }
+  .contact-link svg { opacity: 0.5; transition: opacity 0.2s; }
+  .contact-link:hover svg { opacity: 1; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(244,241,234,0.4);
+    padding: 1.5rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+  }
+  footer a { color: rgba(244,241,234,0.4); text-decoration: none; }
+  footer a:hover { color: var(--accent2); }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow { animation: heroIn 0.8s ease 0.1s both; }
+  .hero h1 { animation: heroIn 0.8s ease 0.25s both; }
+  .hero-desc { animation: heroIn 0.8s ease 0.4s both; }
+  .hero-cta { animation: heroIn 0.8s ease 0.55s both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    .project-item { grid-template-columns: 1fr; }
+    .project-right { justify-content: flex-start; margin-top: 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-inner { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Portfolio</a>
+  <ul class="nav-links">
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-text">Work</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Design &amp; Research</div>
+    <h1>Turning ideas<br>into <em>visual</em><br>impact.</h1>
+    <p class="hero-desc">I work at the intersection of design, research, and social impact — creating visual communication that makes complex systems and ideas accessible.</p>
+    <a class="hero-cta" href="#projects">
+      View projects
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+  <div class="hero-scroll">
+    <span class="scroll-line"></span>
+    Scroll
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Selected work</h2>
+  </div>
+
+  <div class="projects-list">
+
+    <!-- ROM App Redesign -->
+    <a class="project-item fade-in" href="https://canva.link/rlhofg6yqoaz42l" target="_blank" rel="noopener">
+      <div class="project-left">
+        <div class="project-index">Project 01</div>
+        <h3 class="project-title">ROM App Redesign</h3>
+        <div class="project-tags">
+          <span class="tag tag-ux">UX Design</span>
+          <span class="tag tag-ux">Poster Guide</span>
+        </div>
+        <p class="project-desc">A comprehensive poster guide documenting the visual and interaction redesign of the ROM app — walking through design decisions, improvements, and the rationale behind every change.</p>
+      </div>
+      <div class="project-right">
+        <div class="project-visual">
+          <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="150" fill="#AFA9EC"/>
+            <rect x="30" y="15" width="55" height="95" rx="6" fill="#3C3489" opacity="0.9"/>
+            <rect x="34" y="22" width="47" height="68" rx="3" fill="#EEEDFE"/>
+            <rect x="38" y="27" width="35" height="5" rx="2" fill="#7F77DD"/>
+            <rect x="38" y="36" width="26" height="3" rx="1.5" fill="#AFA9EC"/>
+            <rect x="38" y="43" width="30" height="3" rx="1.5" fill="#AFA9EC"/>
+            <rect x="38" y="54" width="39" height="18" rx="3" fill="#7F77DD" opacity="0.7"/>
+            <rect x="38" y="59" width="22" height="3" rx="1.5" fill="#EEEDFE"/>
+            <rect x="38" y="78" width="39" height="8" rx="3" fill="#534AB7"/>
+            <rect x="110" y="22" width="55" height="95" rx="6" fill="#3C3489" opacity="0.75"/>
+            <rect x="114" y="29" width="47" height="68" rx="3" fill="#EEEDFE"/>
+            <rect x="118" y="34" width="35" height="5" rx="2" fill="#534AB7"/>
+            <rect x="118" y="43" width="26" height="3" rx="1.5" fill="#AFA9EC"/>
+            <rect x="118" y="50" width="38" height="22" rx="3" fill="#AFA9EC" opacity="0.4"/>
+            <rect x="118" y="76" width="38" height="8" rx="3" fill="#534AB7"/>
+            <line x1="95" y1="75" x2="108" y2="75" stroke="#26215C" stroke-width="1.5" stroke-dasharray="2,2"/>
+            <polygon points="107,72 112,75 107,78" fill="#26215C" opacity="0.6"/>
+          </svg>
+        </div>
+        <span class="project-link-btn">
+          View project
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2.5 11.5L11.5 2.5M11.5 2.5H5.5M11.5 2.5V8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </div>
+    </a>
+
+    <!-- Sugar Industry -->
+    <a class="project-item fade-in" href="https://canva.link/p50iw2uhov5oxq4" target="_blank" rel="noopener">
+      <div class="project-left">
+        <div class="project-index">Project 02</div>
+        <h3 class="project-title">Sugar Industry Debunking</h3>
+        <div class="project-tags">
+          <span class="tag tag-research">Research</span>
+          <span class="tag tag-research">Infographic</span>
+        </div>
+        <p class="project-desc">An evidence-based poster exposing misinformation campaigns by the sugar industry — presenting scientific research and counter-narratives through compelling visual storytelling.</p>
+      </div>
+      <div class="project-right">
+        <div class="project-visual">
+          <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="150" fill="#F0997B"/>
+            <circle cx="75" cy="75" r="48" fill="#993C1D" opacity="0.5"/>
+            <circle cx="75" cy="75" r="33" fill="#D85A30" opacity="0.8"/>
+            <circle cx="75" cy="75" r="18" fill="#FAECE7"/>
+            <line x1="65" y1="65" x2="85" y2="85" stroke="#993C1D" stroke-width="3" stroke-linecap="round"/>
+            <line x1="85" y1="65" x2="65" y2="85" stroke="#993C1D" stroke-width="3" stroke-linecap="round"/>
+            <rect x="135" y="30" width="48" height="6" rx="2" fill="#712B13" opacity="0.8"/>
+            <rect x="135" y="44" width="38" height="4" rx="2" fill="#993C1D" opacity="0.6"/>
+            <rect x="135" y="53" width="44" height="4" rx="2" fill="#993C1D" opacity="0.6"/>
+            <rect x="135" y="62" width="32" height="4" rx="2" fill="#993C1D" opacity="0.6"/>
+            <rect x="135" y="76" width="48" height="4" rx="2" fill="#712B13" opacity="0.8"/>
+            <rect x="135" y="88" width="36" height="4" rx="2" fill="#D85A30" opacity="0.6"/>
+            <rect x="135" y="97" width="44" height="4" rx="2" fill="#D85A30" opacity="0.6"/>
+            <rect x="135" y="113" width="48" height="20" rx="3" fill="#D85A30" opacity="0.9"/>
+          </svg>
+        </div>
+        <span class="project-link-btn">
+          View project
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2.5 11.5L11.5 2.5M11.5 2.5H5.5M11.5 2.5V8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </div>
+    </a>
+
+    <!-- DV Systems Map -->
+    <div class="project-item fade-in" style="cursor:default;">
+      <div class="project-left">
+        <div class="project-index">Project 03</div>
+        <h3 class="project-title" style="transition:none;">Domestic Violence in KZ — Systems Map</h3>
+        <div class="project-tags">
+          <span class="tag tag-systems">Social Research</span>
+          <span class="tag tag-systems">Systems Mapping</span>
+        </div>
+        <p class="project-desc">A multi-part project mapping the systemic factors around domestic violence in Kazakhstan — combining research presentation with a detailed visual systems diagram showing structural interconnections.</p>
+        <div style="display:flex;gap:10px;margin-top:1.5rem;flex-wrap:wrap;">
+          <a href="https://canva.link/ciw5jwwrf0uqphl" target="_blank" rel="noopener" class="project-link-btn">
+            Presentation ↗
+          </a>
+          <a href="https://canva.link/mb17n5vlkhqfmli" target="_blank" rel="noopener" class="project-link-btn">
+            Visuals ↗
+          </a>
+        </div>
+      </div>
+      <div class="project-right">
+        <div class="project-visual">
+          <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="150" fill="#9FE1CB"/>
+            <circle cx="100" cy="75" r="18" fill="#0F6E56"/>
+            <circle cx="45" cy="38" r="12" fill="#1D9E75" opacity="0.85"/>
+            <circle cx="155" cy="38" r="12" fill="#1D9E75" opacity="0.85"/>
+            <circle cx="30" cy="112" r="12" fill="#1D9E75" opacity="0.85"/>
+            <circle cx="170" cy="112" r="12" fill="#1D9E75" opacity="0.85"/>
+            <circle cx="100" cy="130" r="10" fill="#5DCAA5" opacity="0.8"/>
+            <line x1="100" y1="57" x2="55" y2="46" stroke="#085041" stroke-width="1.5" opacity="0.7"/>
+            <line x1="100" y1="57" x2="145" y2="46" stroke="#085041" stroke-width="1.5" opacity="0.7"/>
+            <line x1="88" y1="88" x2="40" y2="102" stroke="#085041" stroke-width="1.5" opacity="0.7"/>
+            <line x1="112" y1="88" x2="160" y2="102" stroke="#085041" stroke-width="1.5" opacity="0.7"/>
+            <line x1="100" y1="93" x2="100" y2="120" stroke="#085041" stroke-width="1.5" opacity="0.7"/>
+            <text x="100" y="79" fill="#E1F5EE" font-size="7" font-weight="bold" text-anchor="middle" font-family="sans-serif">System</text>
+            <text x="45" y="42" fill="#04342C" font-size="6" font-weight="bold" text-anchor="middle" font-family="sans-serif">Legal</text>
+            <text x="155" y="42" fill="#04342C" font-size="6" font-weight="bold" text-anchor="middle" font-family="sans-serif">Health</text>
+            <text x="30" y="116" fill="#04342C" font-size="6" font-weight="bold" text-anchor="middle" font-family="sans-serif">Social</text>
+            <text x="170" y="116" fill="#04342C" font-size="6" font-weight="bold" text-anchor="middle" font-family="sans-serif">Policy</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fertiligent AI -->
+    <a class="project-item fade-in" href="https://canva.link/hs85v7m16ndtes3" target="_blank" rel="noopener">
+      <div class="project-left">
+        <div class="project-index">Project 04</div>
+        <h3 class="project-title">Fertiligent AI</h3>
+        <div class="project-tags">
+          <span class="tag tag-ai">AI Strategy</span>
+          <span class="tag tag-ai">Product Design</span>
+        </div>
+        <p class="project-desc">A product pitch and strategy presentation for Fertiligent — an AI-powered agricultural tool designed to optimize fertilizer usage and maximize crop yield through intelligent data analysis.</p>
+      </div>
+      <div class="project-right">
+        <div class="project-visual">
+          <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="150" fill="#C0DD97"/>
+            <rect x="20" y="38" width="85" height="65" rx="6" fill="#27500A" opacity="0.9"/>
+            <rect x="26" y="44" width="73" height="50" rx="3" fill="#EAF3DE"/>
+            <rect x="31" y="50" width="50" height="5" rx="2" fill="#3B6D11"/>
+            <rect x="31" y="59" width="38" height="3" rx="1.5" fill="#639922" opacity="0.6"/>
+            <rect x="31" y="66" width="46" height="3" rx="1.5" fill="#639922" opacity="0.6"/>
+            <rect x="31" y="76" width="62" height="13" rx="3" fill="#639922"/>
+            <text x="62" y="86" fill="#EAF3DE" font-size="7" font-weight="bold" text-anchor="middle" font-family="sans-serif">AI-powered</text>
+            <path d="M115 85 Q130 65 148 78 Q163 90 178 68" stroke="#3B6D11" stroke-width="2" fill="none" opacity="0.7"/>
+            <circle cx="115" cy="85" r="5" fill="#97C459"/>
+            <circle cx="148" cy="78" r="5" fill="#97C459"/>
+            <circle cx="178" cy="68" r="6" fill="#3B6D11"/>
+            <rect x="140" y="100" width="52" height="30" rx="4" fill="#3B6D11" opacity="0.85"/>
+            <text x="166" y="119" fill="#EAF3DE" font-size="8" font-weight="bold" text-anchor="middle" font-family="sans-serif">Fertiligent</text>
+          </svg>
+        </div>
+        <span class="project-link-btn">
+          View project
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2.5 11.5L11.5 2.5M11.5 2.5H5.5M11.5 2.5V8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">About</h2>
+  </div>
+  <div class="about-grid fade-in">
+    <div class="about-text">
+      <p>I work at the intersection of design, research, and social impact — creating visual communication that makes complex systems and ideas accessible to broader audiences.</p>
+      <p>From UX redesigns to systems mapping and AI product strategy, my work spans digital products, social research, and public health advocacy. I believe that good design can change minds and drive action.</p>
+      <div style="margin-top:2rem;">
+        <div class="skills-title">Skills &amp; tools</div>
+        <div class="skills-grid">
+          <span class="skill">UX Design</span>
+          <span class="skill">Visual Research</span>
+          <span class="skill">Systems Mapping</span>
+          <span class="skill">Infographics</span>
+          <span class="skill">AI Strategy</span>
+          <span class="skill">Social Research</span>
+          <span class="skill">Canva</span>
+          <span class="skill">Figma</span>
+          <span class="skill">Data Visualization</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="about-quote">"Design is how I make sense of the world — and help others do the same."</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner fade-in">
+    <h2 class="contact-cta-text">Let's work on something <em>meaningful</em> together.</h2>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:hello@portfolio.com">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="1.5" y="3.5" width="13" height="9" rx="1.5" stroke="currentColor" stroke-width="1.25"/>
+          <path d="M1.5 5l6.5 4.5L14.5 5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+        </svg>
+        hello@portfolio.com
+      </a>
+      <a class="contact-link" href="https://linkedin.com" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="1.5" y="1.5" width="13" height="13" rx="2" stroke="currentColor" stroke-width="1.25"/>
+          <path d="M5 7v4M5 5.5v.01M8 11V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5V11" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+        </svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Portfolio</span>
+  <span>Design &amp; Research</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
